@@ -372,7 +372,7 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
           ./scripts/stage-leg-payload.ps1 -BuildId "${{ steps.resolve.outputs.build_id }}" `
-            -Platform ${{ matrix.platform }} `
+            -Platform ${{ matrix.platform }} -OutDir "outgoing/extract-${{ matrix.platform }}" `
             -ExtractOk:("${{ steps.extract.outcome }}" -eq 'success')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
@@ -446,9 +446,11 @@ jobs:
         with:
           pattern: extract-*
           path: ${{ runner.temp }}/incoming
-          # No merge-multiple: each leg lands under incoming/extract-<platform>/, which is
-          # the layout commit-forward-capture.ps1 reads. Zero matches (both legs no-op'd
-          # or died before resolving) leaves incoming/ absent; the gate below handles that.
+          # Each payload carries its own extract-<platform>/ root, which is the layout
+          # commit-forward-capture.ps1 reads. Without merge-multiple, a pattern matching ONE
+          # artifact unpacks with no per-artifact directory, so a single-leg tick lands nothing.
+          # Zero matches leaves incoming/ absent; the gate below handles that.
+          merge-multiple: true
 
       - name: Check for leg payloads
         id: payloads
