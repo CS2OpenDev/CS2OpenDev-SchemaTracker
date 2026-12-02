@@ -7,7 +7,7 @@
   commit-forward-capture.ps1 (the two live side by side in scripts/): the platform set minus the
   gitignored localization.json, the build manifest so the commit job can merge THIS platform's
   content carrier, any PICS capture sidecar, and meta.json { buildId, platform } written LAST so
-  a payload interrupted mid-copy has no meta.json and the commit job ignores it whole.
+  a payload interrupted mid-copy has no meta.json; the commit job refuses it and fails the run.
 
   Runs even after a failed extract: the payload then degrades to meta.json plus the sidecar,
   which is exactly what the commit job's preservation path needs.
