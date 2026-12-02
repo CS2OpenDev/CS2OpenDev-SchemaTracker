@@ -378,7 +378,7 @@ jobs:
 
       - name: Upload leg payload
         if: ${{ !cancelled() && steps.resolve.outputs.is_new == 'true' }}
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: extract-${{ matrix.platform }}
           path: outgoing
@@ -394,7 +394,7 @@ jobs:
         # on exit. Picks up cache/determinism/<build>-<platform>/ once the host writes it
         # (PreserveDivergingWalks); inert until then, hence if-no-files-found: ignore.
         if: ${{ failure() && steps.extract.outcome == 'failure' }}
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: diverging-walks-${{ matrix.platform }}-${{ steps.resolve.outputs.build_id }}
           path: cache/determinism

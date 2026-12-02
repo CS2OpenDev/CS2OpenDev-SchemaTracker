@@ -315,7 +315,7 @@ jobs:
           echo "bundle smoke OK ($(basename "$tgz")): self-contained apphost runs, exec bit preserved, natives complete, inventory resolves standalone."
 
       - name: Upload bundle artifact
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: bundle-${{ matrix.platform }}
           path: dist/cs2-schema-tracker-*
@@ -402,7 +402,7 @@ jobs:
 
       - name: Publish GitHub Release
         if: steps.version.outputs.exists == 'false'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.version.outputs.tag }}
           name: ${{ steps.version.outputs.tag }}
