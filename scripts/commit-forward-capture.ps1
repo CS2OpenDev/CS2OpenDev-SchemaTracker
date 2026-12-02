@@ -55,6 +55,12 @@ if (-not (Test-Path $IncomingDir)) {
   exit 0
 }
 $IncomingDir = (Resolve-Path $IncomingDir).Path
+
+# Written now so every exit below leaves a plan; the final write replaces it.
+$pushPlanPath = Join-Path $IncomingDir 'push-plan.json'
+[pscustomobject]@{ sets = $false; tags = @() } |
+  ConvertTo-Json -Depth 3 | Set-Content -Path $pushPlanPath
+
 $HostDll = Resolve-HostDll -Repo $Repo
 
 # The aggregation depends on the forward-capture host commands (record-build, emit-pics,
@@ -68,37 +74,33 @@ if ($LASTEXITCODE -ne 0) {
   exit 1
 }
 
-$pushPlanPath = Join-Path $IncomingDir 'push-plan.json'
-Remove-Item $pushPlanPath -Force -ErrorAction SilentlyContinue
-
 $setsLanded = $false
 $pendingTags = @()
 $failedBuilds = @()
 
 Push-Location $Repo
 try {
-  # Anything at the top besides extract-<known platform>/ means the payload layout changed under
-  # us (an upload or download action bump). Fail loudly: skipping it would drop the capture, and
-  # PICS is current-only. The plan is still written so the push step has something to read.
+  # Anything that is not a readable extract-<known platform>/ payload means the layout changed
+  # under us (an action bump, a hand-run download) or a leg died mid-stage. Valid legs still land
+  # first; the run fails at the end so nothing is dropped behind a green check.
   $known = $PlatformPreference | ForEach-Object { "extract-$_" }
-  $unexpected = @(Get-ChildItem $IncomingDir -Force | Where-Object {
-      -not ($_.PSIsContainer -and $known -contains $_.Name) })
-  if ($unexpected.Count -gt 0) {
-    [pscustomobject]@{ sets = $false; tags = @() } |
-      ConvertTo-Json -Depth 3 | Set-Content -Path $pushPlanPath
-    Write-Error ("unexpected entries in ${IncomingDir}: " + (($unexpected | ForEach-Object Name) -join ', ') +
-      ". expected only extract-<platform>/ directories; the payload layout has changed.")
-    exit 1
-  }
+  $layoutProblems = @(Get-ChildItem $IncomingDir -Force | Where-Object {
+      $_.Name -cne 'push-plan.json' -and -not ($_.PSIsContainer -and $known -ccontains $_.Name)
+    } | ForEach-Object { "unexpected entry '$($_.Name)'" })
 
-  # Discover the leg uploads. A leg that resolved no new build uploads nothing, and
-  # stage-leg-payload.ps1 writes meta.json LAST, so a payload without one is truncated and
-  # ignored whole.
+  # Discover the leg uploads. A leg that resolved no new build uploads nothing.
+  # stage-leg-payload.ps1 writes meta.json LAST, so a directory without one is either truncated
+  # or nested a level too deep, and is reported rather than skipped.
   $legs = @()
   foreach ($p in $PlatformPreference) {
     $dir = Join-Path $IncomingDir "extract-$p"
     $metaPath = Join-Path $dir 'meta.json'
-    if (-not (Test-Path $metaPath)) { continue }
+    if (-not (Test-Path $metaPath)) {
+      if ((Test-Path $dir) -and @(Get-ChildItem $dir -Force).Count -gt 0) {
+        $layoutProblems += "extract-$p/ has content but no meta.json (truncated, or nested a level too deep)"
+      }
+      continue
+    }
     $meta = Get-Content $metaPath -Raw | ConvertFrom-Json
     if ("$($meta.platform)" -ne $p) {
       Write-Error "meta.json under extract-$p names platform '$($meta.platform)'"; exit 1
@@ -110,9 +112,10 @@ try {
     }
   }
   if ($legs.Count -eq 0) {
+    if ($layoutProblems.Count -gt 0) {
+      Write-Error ("no usable leg payload under ${IncomingDir}: " + ($layoutProblems -join '; '))
+    }
     Write-Host "no leg uploads under $IncomingDir. nothing to commit."
-    [pscustomobject]@{ sets = $false; tags = @() } |
-      ConvertTo-Json -Depth 3 | Set-Content -Path $pushPlanPath
     exit 0
   }
 
@@ -345,11 +348,16 @@ try {
   [pscustomobject]@{ sets = $setsLanded; tags = @($pendingTags) } |
     ConvertTo-Json -Depth 3 | Set-Content -Path $pushPlanPath
   Write-Host "done. This script never pushes; review with 'git log'/'git show'."
+  # Everything committed above still pushes (the workflow's push step runs on aggregate failure
+  # too); this error is what keeps the run red. Write-Error throws here, so report both at once.
+  $problems = @()
   if ($failedBuilds.Count -gt 0) {
-    # Everything committed above still pushes (the workflow's push step runs on aggregate
-    # failure too); this nonzero exit is what keeps the run red.
-    Write-Error "landing failed for build(s): $($failedBuilds -join ', '). see the warnings above."
+    $problems += "landing failed for build(s): $($failedBuilds -join ', '). see the warnings above."
   }
+  if ($layoutProblems.Count -gt 0) {
+    $problems += "payload layout problems under ${IncomingDir}: " + ($layoutProblems -join '; ')
+  }
+  if ($problems.Count -gt 0) { Write-Error ($problems -join ' ') }
 }
 finally {
   Pop-Location
