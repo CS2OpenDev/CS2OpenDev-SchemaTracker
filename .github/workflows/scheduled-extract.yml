@@ -365,7 +365,7 @@ jobs:
         # owns the payload contract (sits next to its consumer commit-forward-capture.ps1):
         # after a failed extract the payload degrades to meta.json + any PICS capture sidecar,
         # exactly what the preservation path needs, and meta.json is written LAST so a
-        # truncated upload is ignored whole. It stages under outgoing/extract-<platform>/, and
+        # truncated upload is ignored whole. It stages under outgoing/extract-<platform>-<build>/, and
         # that directory is the layout the commit job reads. The inventory never rides: the
         # commit job records landed platforms against main's tip itself (`record-build`).
         if: ${{ !cancelled() && steps.resolve.outputs.is_new == 'true' }}
@@ -381,14 +381,17 @@ jobs:
         if: ${{ !cancelled() && steps.resolve.outputs.is_new == 'true' }}
         uses: actions/upload-artifact@v5
         with:
-          name: extract-${{ matrix.platform }}
+          # The build is in the name so a re-run that resolves a newer build uploads beside an
+          # earlier attempt's payload instead of replacing it. A payload that never landed is
+          # otherwise gone: PICS is current-only and acquire refuses historical builds.
+          name: extract-${{ matrix.platform }}-${{ steps.resolve.outputs.build_id }}
           path: outgoing
           if-no-files-found: error   # meta.json always exists when the stage step ran.
           # Short retention on purpose: on success the payload lands in git within minutes,
           # and a failed run's payload is re-derivable while the build is still current.
           # The artifact exists to reach the commit job, plus a short post-mortem window.
           retention-days: 7
-          overwrite: true            # a re-run leg replaces its own payload.
+          overwrite: true            # a re-run leg replaces its own payload for the same build.
 
       - name: Upload diverging walks (determinism gate only)
         # The two walks are the only evidence of a gate divergence and the host deletes them
@@ -447,7 +450,7 @@ jobs:
         with:
           pattern: extract-*
           path: ${{ runner.temp }}/incoming
-          # Each payload carries its own extract-<platform>/ root, which is the layout
+          # Each payload carries its own extract-<platform>-<build>/ root, which is the layout
           # commit-forward-capture.ps1 reads. Without merge-multiple, a pattern matching ONE
           # artifact unpacks with no per-artifact directory, so a single-leg tick lands nothing.
           # Zero matches leaves incoming/ absent; the gate below handles that.

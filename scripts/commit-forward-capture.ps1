@@ -5,7 +5,7 @@
 .DESCRIPTION
   scheduled-extract.yml's platform legs never touch git: each uploads its promoted artifact set
   (minus the gitignored localization.json) plus its build manifest and PICS capture sidecar as a
-  workflow artifact named extract-<platform>. This script runs in the workflow's single commit
+  workflow artifact named extract-<platform>-<build>. This script runs in the workflow's single commit
   job, against a checkout of main's CURRENT tip, and turns the downloaded uploads into history:
 
     * every platform set the run produced for a build lands as ONE commit;
@@ -36,7 +36,7 @@
 #>
 [CmdletBinding()]
 param(
-  [Parameter(Mandatory)][string]$IncomingDir,   # extract-<platform>/ per leg, nothing else at the top
+  [Parameter(Mandatory)][string]$IncomingDir,   # extract-<platform>-<build>/ per payload, nothing else
   [string]$Repo = (Get-Location).Path
 )
 $ErrorActionPreference = "Stop"
@@ -77,36 +77,41 @@ $failedBuilds = @()
 
 Push-Location $Repo
 try {
-  # Anything at the top besides extract-<known platform>/ means the payload layout changed under
-  # us (an upload or download action bump). Fail loudly: skipping it would drop the capture, and
-  # PICS is current-only. The plan is still written so the push step has something to read.
-  $known = $PlatformPreference | ForEach-Object { "extract-$_" }
+  # Anything at the top besides extract-<known platform>-<build>/ means the payload layout changed
+  # under us (an upload or download action bump). Fail loudly: skipping it would drop the capture,
+  # and PICS is current-only. The plan is still written so the push step has something to read.
+  $payloadName = '^extract-(' + (($PlatformPreference | ForEach-Object { [regex]::Escape($_) }) -join '|') + ')-(\d+)$'
   $unexpected = @(Get-ChildItem $IncomingDir -Force | Where-Object {
-      -not ($_.PSIsContainer -and $known -contains $_.Name) })
+      -not ($_.PSIsContainer -and $_.Name -match $payloadName) })
   if ($unexpected.Count -gt 0) {
     [pscustomobject]@{ sets = $false; tags = @() } |
       ConvertTo-Json -Depth 3 | Set-Content -Path $pushPlanPath
     Write-Error ("unexpected entries in ${IncomingDir}: " + (($unexpected | ForEach-Object Name) -join ', ') +
-      ". expected only extract-<platform>/ directories; the payload layout has changed.")
+      ". expected only extract-<platform>-<build>/ directories; the payload layout has changed.")
     exit 1
   }
 
   # Discover the leg uploads. A leg that resolved no new build uploads nothing, and
   # stage-leg-payload.ps1 writes meta.json LAST, so a payload without one is truncated and
   # ignored whole.
+  # A re-run can deliver several builds per platform. Legs stay in $PlatformPreference order so
+  # each build group's first match is still the preferred platform's.
   $legs = @()
   foreach ($p in $PlatformPreference) {
-    $dir = Join-Path $IncomingDir "extract-$p"
-    $metaPath = Join-Path $dir 'meta.json'
-    if (-not (Test-Path $metaPath)) { continue }
-    $meta = Get-Content $metaPath -Raw | ConvertFrom-Json
-    if ("$($meta.platform)" -ne $p) {
-      Write-Error "meta.json under extract-$p names platform '$($meta.platform)'"; exit 1
-    }
-    $legs += [pscustomobject]@{
-      Platform = $p
-      Build    = "$($meta.buildId)"
-      Dir      = $dir
+    foreach ($d in @(Get-ChildItem $IncomingDir -Directory -Filter "extract-$p-*" | Sort-Object Name)) {
+      if ($d.Name -notmatch $payloadName -or $Matches[1] -ne $p) { continue }
+      $nameBuild = $Matches[2]
+      $metaPath = Join-Path $d.FullName 'meta.json'
+      if (-not (Test-Path $metaPath)) { continue }
+      $meta = Get-Content $metaPath -Raw | ConvertFrom-Json
+      if ("$($meta.platform)" -ne $p -or "$($meta.buildId)" -ne $nameBuild) {
+        Write-Error "meta.json under $($d.Name) names platform '$($meta.platform)' build '$($meta.buildId)'"; exit 1
+      }
+      $legs += [pscustomobject]@{
+        Platform = $p
+        Build    = $nameBuild
+        Dir      = $d.FullName
+      }
     }
   }
   if ($legs.Count -eq 0) {
