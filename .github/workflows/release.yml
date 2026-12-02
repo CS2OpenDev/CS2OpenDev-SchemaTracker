@@ -394,7 +394,7 @@ jobs:
       # them into dist/ so the release step sees both the .zip and the .tar.gz.
       - name: Download bundle artifacts
         if: steps.version.outputs.exists == 'false'
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v7
         with:
           pattern: bundle-*
           path: dist

@@ -442,7 +442,7 @@ jobs:
       # no-new-build cron tick neither leg uploads anything, and the job should discover that
       # for the cost of one download-artifact call, not a full multi-GB checkout.
       - name: Download leg payloads
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v7
         with:
           pattern: extract-*
           path: ${{ runner.temp }}/incoming
