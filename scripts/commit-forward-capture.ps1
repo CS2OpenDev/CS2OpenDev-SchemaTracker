@@ -36,7 +36,7 @@
 #>
 [CmdletBinding()]
 param(
-  [Parameter(Mandatory)][string]$IncomingDir,   # download-artifact target: extract-<platform>/ per leg
+  [Parameter(Mandatory)][string]$IncomingDir,   # extract-<platform>/ per leg, nothing else at the top
   [string]$Repo = (Get-Location).Path
 )
 $ErrorActionPreference = "Stop"
@@ -77,6 +77,20 @@ $failedBuilds = @()
 
 Push-Location $Repo
 try {
+  # Anything at the top besides extract-<known platform>/ means the payload layout changed under
+  # us (an upload or download action bump). Fail loudly: skipping it would drop the capture, and
+  # PICS is current-only. The plan is still written so the push step has something to read.
+  $known = $PlatformPreference | ForEach-Object { "extract-$_" }
+  $unexpected = @(Get-ChildItem $IncomingDir -Force | Where-Object {
+      -not ($_.PSIsContainer -and $known -contains $_.Name) })
+  if ($unexpected.Count -gt 0) {
+    [pscustomobject]@{ sets = $false; tags = @() } |
+      ConvertTo-Json -Depth 3 | Set-Content -Path $pushPlanPath
+    Write-Error ("unexpected entries in ${IncomingDir}: " + (($unexpected | ForEach-Object Name) -join ', ') +
+      ". expected only extract-<platform>/ directories; the payload layout has changed.")
+    exit 1
+  }
+
   # Discover the leg uploads. A leg that resolved no new build uploads nothing, and
   # stage-leg-payload.ps1 writes meta.json LAST, so a payload without one is truncated and
   # ignored whole.

@@ -365,14 +365,15 @@ jobs:
         # owns the payload contract (sits next to its consumer commit-forward-capture.ps1):
         # after a failed extract the payload degrades to meta.json + any PICS capture sidecar,
         # exactly what the preservation path needs, and meta.json is written LAST so a
-        # truncated upload is ignored whole. The inventory never rides: the commit job records
-        # landed platforms against main's tip itself (`record-build`).
+        # truncated upload is ignored whole. It stages under outgoing/extract-<platform>/, and
+        # that directory is the layout the commit job reads. The inventory never rides: the
+        # commit job records landed platforms against main's tip itself (`record-build`).
         if: ${{ !cancelled() && steps.resolve.outputs.is_new == 'true' }}
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
           ./scripts/stage-leg-payload.ps1 -BuildId "${{ steps.resolve.outputs.build_id }}" `
-            -Platform ${{ matrix.platform }} -OutDir "outgoing/extract-${{ matrix.platform }}" `
+            -Platform ${{ matrix.platform }} `
             -ExtractOk:("${{ steps.extract.outcome }}" -eq 'success')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
@@ -457,7 +458,9 @@ jobs:
         shell: pwsh
         run: |
           $incoming = Join-Path $env:RUNNER_TEMP 'incoming'
-          $have = (Test-Path $incoming) -and (@(Get-ChildItem $incoming -Directory).Count -gt 0)
+          # Any entry counts, not only directories: a payload in an unexpected layout must reach
+          # commit-forward-capture.ps1, which fails on it, rather than pass as a no-op here.
+          $have = (Test-Path $incoming) -and (@(Get-ChildItem $incoming -Force).Count -gt 0)
           "have=$($have.ToString().ToLower())" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           if (-not $have) { Write-Host "no leg payloads. nothing to do this run (clean no-op)." }
 

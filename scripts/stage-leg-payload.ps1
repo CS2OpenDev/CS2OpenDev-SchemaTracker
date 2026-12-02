@@ -22,6 +22,10 @@ param(
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version Latest
 
+# The extract-<platform>/ root rides inside the artifact: commit-forward-capture.ps1 reads only
+# that layout, and download-artifact adds no per-artifact directory when one artifact matches.
+$OutDir = Join-Path $OutDir "extract-$Platform"
+
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 
 if ($ExtractOk) {
