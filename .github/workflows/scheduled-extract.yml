@@ -364,9 +364,10 @@ jobs:
         # job decides what can land from what actually arrived. scripts/stage-leg-payload.ps1
         # owns the payload contract (sits next to its consumer commit-forward-capture.ps1):
         # after a failed extract the payload degrades to meta.json + any PICS capture sidecar,
-        # exactly what the preservation path needs, and meta.json is written LAST so a
-        # truncated upload is ignored whole. The inventory never rides: the commit job records
-        # landed platforms against main's tip itself (`record-build`).
+        # exactly what the preservation path needs, and meta.json is written LAST so the commit
+        # job refuses a truncated upload and fails the run. It stages under outgoing/extract-<platform>/, and
+        # that directory is the layout the commit job reads. The inventory never rides: the
+        # commit job records landed platforms against main's tip itself (`record-build`).
         if: ${{ !cancelled() && steps.resolve.outputs.is_new == 'true' }}
         shell: pwsh
         run: |
@@ -446,16 +447,20 @@ jobs:
         with:
           pattern: extract-*
           path: ${{ runner.temp }}/incoming
-          # No merge-multiple: each leg lands under incoming/extract-<platform>/, which is
-          # the layout commit-forward-capture.ps1 reads. Zero matches (both legs no-op'd
-          # or died before resolving) leaves incoming/ absent; the gate below handles that.
+          # Each payload carries its own extract-<platform>/ root, which is the layout
+          # commit-forward-capture.ps1 reads. Without merge-multiple, a pattern matching ONE
+          # artifact unpacks with no per-artifact directory, so a single-leg tick lands nothing.
+          # Zero matches leaves incoming/ absent; the gate below handles that.
+          merge-multiple: true
 
       - name: Check for leg payloads
         id: payloads
         shell: pwsh
         run: |
           $incoming = Join-Path $env:RUNNER_TEMP 'incoming'
-          $have = (Test-Path $incoming) -and (@(Get-ChildItem $incoming -Directory).Count -gt 0)
+          # Any entry counts, not only directories: a payload in an unexpected layout must reach
+          # commit-forward-capture.ps1, which fails on it, rather than pass as a no-op here.
+          $have = (Test-Path $incoming) -and (@(Get-ChildItem $incoming -Force).Count -gt 0)
           "have=$($have.ToString().ToLower())" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
           if (-not $have) { Write-Host "no leg payloads. nothing to do this run (clean no-op)." }
 

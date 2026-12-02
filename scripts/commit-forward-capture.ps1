@@ -33,10 +33,15 @@
 .NOTES
   Host dll: $CS2_HOST_DLL / $HOST_DLL if set, else built Release once. Operator-run local
   commits keep using commit-dump.ps1.
+
+  To recover a run's payloads by hand, download each leg by name:
+    gh run download <run> -n extract-<platform> -D <IncomingDir>
+  A pattern (-p) or a full download adds a per-artifact directory, which nests each payload a
+  level too deep for this script.
 #>
 [CmdletBinding()]
 param(
-  [Parameter(Mandatory)][string]$IncomingDir,   # download-artifact target: extract-<platform>/ per leg
+  [Parameter(Mandatory)][string]$IncomingDir,   # extract-<platform>/ per leg, nothing else at the top
   [string]$Repo = (Get-Location).Path
 )
 $ErrorActionPreference = "Stop"
@@ -55,6 +60,16 @@ if (-not (Test-Path $IncomingDir)) {
   exit 0
 }
 $IncomingDir = (Resolve-Path $IncomingDir).Path
+
+# Removed, not pre-written: push-forward-capture.ps1 treats commits without a plan as a fault, and
+# a placeholder would hide that. Exits before any commit write the empty plan themselves.
+$pushPlanPath = Join-Path $IncomingDir 'push-plan.json'
+Remove-Item $pushPlanPath -Force -ErrorAction SilentlyContinue
+function Write-EmptyPushPlan {
+  [pscustomobject]@{ sets = $false; tags = @() } |
+    ConvertTo-Json -Depth 3 | Set-Content -Path $pushPlanPath
+}
+
 $HostDll = Resolve-HostDll -Repo $Repo
 
 # The aggregation depends on the forward-capture host commands (record-build, emit-pics,
@@ -62,14 +77,12 @@ $HostDll = Resolve-HostDll -Repo $Repo
 # fail HERE with guidance, not partway through a landing.
 & dotnet $HostDll record-build --help *> $null
 if ($LASTEXITCODE -ne 0) {
+  Write-EmptyPushPlan
   Write-Error ("the resolved host dll lacks the forward-capture commands (record-build and " +
     "friends): the release bundle predates this pipeline. wait for release.yml to publish an " +
     "updated bundle, or point CS2_HOST_DLL at a current build.")
   exit 1
 }
-
-$pushPlanPath = Join-Path $IncomingDir 'push-plan.json'
-Remove-Item $pushPlanPath -Force -ErrorAction SilentlyContinue
 
 $setsLanded = $false
 $pendingTags = @()
@@ -77,28 +90,55 @@ $failedBuilds = @()
 
 Push-Location $Repo
 try {
-  # Discover the leg uploads. A leg that resolved no new build uploads nothing, and
-  # stage-leg-payload.ps1 writes meta.json LAST, so a payload without one is truncated and
-  # ignored whole.
+  # Anything that is not a readable extract-<known platform>/ payload means the layout changed
+  # under us (an action bump, a hand-run download) or a leg died mid-stage. Valid legs still land
+  # first; the run fails at the end so nothing is dropped behind a green check.
+  $known = $PlatformPreference | ForEach-Object { "extract-$_" }
+  # Dotfiles are OS litter (.DS_Store on a hand run), never payload.
+  $layoutProblems = @(Get-ChildItem $IncomingDir -Force | Where-Object {
+      -not $_.Name.StartsWith('.') -and $_.Name -cne 'push-plan.json' -and
+      -not ($_.PSIsContainer -and $known -ccontains $_.Name)
+    } | ForEach-Object { "unexpected entry '$($_.Name)'" })
+
+  # Discover the leg uploads. A leg that resolved no new build uploads nothing.
+  # stage-leg-payload.ps1 writes meta.json LAST, so a directory without one is either truncated
+  # or nested a level too deep, and is reported rather than skipped.
   $legs = @()
   foreach ($p in $PlatformPreference) {
     $dir = Join-Path $IncomingDir "extract-$p"
     $metaPath = Join-Path $dir 'meta.json'
-    if (-not (Test-Path $metaPath)) { continue }
-    $meta = Get-Content $metaPath -Raw | ConvertFrom-Json
-    if ("$($meta.platform)" -ne $p) {
-      Write-Error "meta.json under extract-$p names platform '$($meta.platform)'"; exit 1
+    if (-not (Test-Path $metaPath)) {
+      if ((Test-Path $dir) -and @(Get-ChildItem $dir -Force | Where-Object { -not $_.Name.StartsWith('.') }).Count -gt 0) {
+        $layoutProblems += "extract-$p/ has content but no meta.json (truncated, or nested a level too deep)"
+      }
+      continue
+    }
+    # A bad meta.json is reported like any other layout problem, so the other leg still lands.
+    try {
+      $meta = Get-Content $metaPath -Raw | ConvertFrom-Json
+      $metaPlatform = "$($meta.platform)"
+      $metaBuild = "$($meta.buildId)"
+    }
+    catch {
+      $layoutProblems += "extract-$p/meta.json is unreadable: $($_.Exception.Message)"
+      continue
+    }
+    if ($metaPlatform -cne $p -or -not $metaBuild) {
+      $layoutProblems += "extract-$p/meta.json names platform '$metaPlatform' build '$metaBuild'"
+      continue
     }
     $legs += [pscustomobject]@{
       Platform = $p
-      Build    = "$($meta.buildId)"
+      Build    = $metaBuild
       Dir      = $dir
     }
   }
   if ($legs.Count -eq 0) {
+    Write-EmptyPushPlan
+    if ($layoutProblems.Count -gt 0) {
+      Write-Error ("no usable leg payload under ${IncomingDir}: " + ($layoutProblems -join '; '))
+    }
     Write-Host "no leg uploads under $IncomingDir. nothing to commit."
-    [pscustomobject]@{ sets = $false; tags = @() } |
-      ConvertTo-Json -Depth 3 | Set-Content -Path $pushPlanPath
     exit 0
   }
 
@@ -173,12 +213,13 @@ try {
         if ($LASTEXITCODE -eq 0) {
           git add -- "artifacts/$b/pics-appinfo.json"
           if ($LASTEXITCODE -ne 0) { Write-Error "git add failed for artifacts/$b/pics-appinfo.json" }
+          # Read before the git rm below: $captureSrc may be the preserved file it deletes.
+          $cap = Get-Content $captureSrc -Raw | ConvertFrom-Json
           git ls-files --error-unmatch -- $preservedRel *> $null
           if ($LASTEXITCODE -eq 0) {
             git rm -q -- $preservedRel
             if ($LASTEXITCODE -ne 0) { Write-Error "git rm failed for $preservedRel" }
           }
-          $cap = Get-Content $captureSrc -Raw | ConvertFrom-Json
           $msg = "pics capture $b`n`n" +
             "the artifact set landed without its pics-appinfo.json; promoting the current-only " +
             "PICS appinfo (change $($cap.changeNumber), sha1 $($cap.appInfoSha1)) into the committed set."
@@ -331,11 +372,16 @@ try {
   [pscustomobject]@{ sets = $setsLanded; tags = @($pendingTags) } |
     ConvertTo-Json -Depth 3 | Set-Content -Path $pushPlanPath
   Write-Host "done. This script never pushes; review with 'git log'/'git show'."
+  # Everything committed above still pushes (the workflow's push step runs on aggregate failure
+  # too); this error is what keeps the run red. Write-Error throws here, so report both at once.
+  $problems = @()
   if ($failedBuilds.Count -gt 0) {
-    # Everything committed above still pushes (the workflow's push step runs on aggregate
-    # failure too); this nonzero exit is what keeps the run red.
-    Write-Error "landing failed for build(s): $($failedBuilds -join ', '). see the warnings above."
+    $problems += "landing failed for build(s): $($failedBuilds -join ', '). see the warnings above."
   }
+  if ($layoutProblems.Count -gt 0) {
+    $problems += "payload layout problems under ${IncomingDir}: " + ($layoutProblems -join '; ')
+  }
+  if ($problems.Count -gt 0) { Write-Error ($problems -join ' ') }
 }
 finally {
   Pop-Location
