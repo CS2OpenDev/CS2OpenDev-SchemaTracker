@@ -1,0 +1,412 @@
+{
+  "buildId": "27459479",
+  "modules": [
+    {
+      "exportCount": 829,
+      "fileSize": "15431576",
+      "path": "game/bin/linuxsteamrt64/libanimationsystem.so",
+      "resolvedInterfaces": [
+        "AnimationSystemUtils_001",
+        "AnimationSystem_001"
+      ],
+      "schemaRegistrationCount": 69,
+      "sha256": "0f537b1cabe8307ad8a2b5e6bcaca60615a556f5d9585c57cb50dbbe05aa633f"
+    },
+    {
+      "exportCount": 460,
+      "fileSize": "1596148",
+      "path": "game/bin/linuxsteamrt64/libcairo.so",
+      "resolvedInterfaces": [],
+      "schemaRegistrationCount": 0,
+      "sha256": "a448f8a4362f5ed4faba968d9005c080a0269b2cbb26db5b7a6d44ac66b07d41"
+    },
+    {
+      "exportCount": 2296,
+      "fileSize": "11045760",
+      "path": "game/bin/linuxsteamrt64/libengine2.so",
+      "resolvedInterfaces": [
+        "EngineServiceMgr001",
+        "GameResourceServiceClientV001",
+        "HostStateMgr001",
+        "NetworkClientService_001",
+        "NetworkServerService_001",
+        "Source2EngineToClient001",
+        "Source2EngineToServer001"
+      ],
+      "schemaRegistrationCount": 4,
+      "sha256": "dddf143dc8a4b0d68f2a15cd9ca90893d7e1fe6277975be409e1858eb6969a85"
+    },
+    {
+      "exportCount": 367,
+      "fileSize": "3108744",
+      "path": "game/bin/linuxsteamrt64/libfilesystem_stdio.so",
+      "resolvedInterfaces": [
+        "VAsyncFileSystem2_001",
+        "VFileSystem017"
+      ],
+      "schemaRegistrationCount": 0,
+      "sha256": "924f1e5d10ae745662b1ba0ca07ef8703908befde06b22e8179393b013c919b0"
+    },
+    {
+      "exportCount": 361,
+      "fileSize": "513732",
+      "path": "game/bin/linuxsteamrt64/libinputsystem.so",
+      "resolvedInterfaces": [
+        "InputSystemVersion001"
+      ],
+      "schemaRegistrationCount": 0,
+      "sha256": "6acda38dfa113207acf83b8ed1f1b44939f1eff36921d5726d4fc696832db65c"
+    },
+    {
+      "exportCount": 369,
+      "fileSize": "648856",
+      "path": "game/bin/linuxsteamrt64/liblocalize.so",
+      "resolvedInterfaces": [],
+      "schemaRegistrationCount": 0,
+      "sha256": "ecdf6b0f8a5259602ea3be5ab20d74ac9903f43a24e1b84c94288985b00268ca"
+    },
+    {
+      "exportCount": 368,
+      "fileSize": "1929152",
+      "path": "game/bin/linuxsteamrt64/libmaterialsystem2.so",
+      "resolvedInterfaces": [
+        "TextLayout_001",
+        "VMaterialSystem2_001"
+      ],
+      "schemaRegistrationCount": 0,
+      "sha256": "6777b054adc343ccefc36fe63968b613031bba2818ccc2b6f845fabf0de5ffd2"
+    },
+    {
+      "exportCount": 368,
+      "fileSize": "2011620",
+      "path": "game/bin/linuxsteamrt64/libmeshsystem.so",
+      "resolvedInterfaces": [],
+      "schemaRegistrationCount": 0,
+      "sha256": "d07fd2dac1c3cc29868b259cb64c90151e32e8bae46673d8e7dcfad4ca1ad869"
+    },
+    {
+      "exportCount": 842,
+      "fileSize": "4825076",
+      "path": "game/bin/linuxsteamrt64/libnetworksystem.so",
+      "resolvedInterfaces": [
+        "FlattenedSerializersVersion001",
+        "NetworkMessagesVersion001",
+        "NetworkSystemVersion001",
+        "SerializedEntitiesVersion001"
+      ],
+      "schemaRegistrationCount": 0,
+      "sha256": "c8581e9699add928ee3cb6d618dacb0036152fcf90a84e7007355bd14f52711a"
+    },
+    {
+      "exportCount": 2008,
+      "fileSize": "7026128",
+      "path": "game/bin/linuxsteamrt64/libpanorama.so",
+      "resolvedInterfaces": [
+        "PanoramaUIEngine001"
+      ],
+      "schemaRegistrationCount": 0,
+      "sha256": "14f70fadf0e3365efd61c12d7e66d25655bf84746d6b3ef8d4dc7e1f855c7b62"
+    },
+    {
+      "exportCount": 830,
+      "fileSize": "3202820",
+      "path": "game/bin/linuxsteamrt64/libpanorama_text_pango.so",
+      "resolvedInterfaces": [],
+      "schemaRegistrationCount": 0,
+      "sha256": "4cdd391b1ed910a0ab18fb5cea06d7053644c0899b8447a4baa67b9ad3125fed"
+    },
+    {
+      "exportCount": 889,
+      "fileSize": "4869528",
+      "path": "game/bin/linuxsteamrt64/libpanoramauiclient.so",
+      "resolvedInterfaces": [
+        "PanoramaUIClient001"
+      ],
+      "schemaRegistrationCount": 0,
+      "sha256": "6299a9178f10bd20a4bf90711857e684d6f22641acb66a866e6b3fdd938c2566"
+    },
+    {
+      "exportCount": 368,
+      "fileSize": "8604728",
+      "path": "game/bin/linuxsteamrt64/libparticles.so",
+      "resolvedInterfaces": [
+        "ParticleSystemMgr003"
+      ],
+      "schemaRegistrationCount": 68,
+      "sha256": "154244b9387e9abc12b160d6d082df3cdd4b702c5ef151694a895e60e558cc9e"
+    },
+    {
+      "exportCount": 408,
+      "fileSize": "40786720",
+      "path": "game/bin/linuxsteamrt64/libphonon.so",
+      "resolvedInterfaces": [],
+      "schemaRegistrationCount": 0,
+      "sha256": "2be17cc1f460d52dfb3e95a5adfdaa75c79eba269da6c0d577a0fc4410586f1d"
+    },
+    {
+      "exportCount": 378,
+      "fileSize": "2358716",
+      "path": "game/bin/linuxsteamrt64/libpulse_system.so",
+      "resolvedInterfaces": [
+        "IPulseSystem_001"
+      ],
+      "schemaRegistrationCount": 102,
+      "sha256": "2ef24d313dc50c1119573591979205e1191ee754cf270e8ce50487821c064991"
+    },
+    {
+      "exportCount": 1956,
+      "fileSize": "3680000",
+      "path": "game/bin/linuxsteamrt64/librendersystemempty.so",
+      "resolvedInterfaces": [],
+      "schemaRegistrationCount": 0,
+      "sha256": "e5ab9b474dd9bc7392e8e257166db2725f82f6d75d2c662226885929f19a73b4"
+    },
+    {
+      "exportCount": 2016,
+      "fileSize": "9200156",
+      "path": "game/bin/linuxsteamrt64/librendersystemvulkan.so",
+      "resolvedInterfaces": [
+        "RenderDeviceMgr001",
+        "RenderUtils_001"
+      ],
+      "schemaRegistrationCount": 0,
+      "sha256": "e54d3c4ce12b72e3ca196c6a78ffb6f11e496a478f6c93c3704b147a0414fc92"
+    },
+    {
+      "exportCount": 367,
+      "fileSize": "800200",
+      "path": "game/bin/linuxsteamrt64/libresourcesystem.so",
+      "resolvedInterfaces": [
+        "ResourceSystem013"
+      ],
+      "schemaRegistrationCount": 0,
+      "sha256": "79c15223fb7e74b9b760d4a28662496c8b251e3690a8c45e66a8c481abe0cd17"
+    },
+    {
+      "exportCount": 779,
+      "fileSize": "3936600",
+      "path": "game/bin/linuxsteamrt64/libscenefilecache.so",
+      "resolvedInterfaces": [],
+      "schemaRegistrationCount": 0,
+      "sha256": "593a1ee3d4a9b5730af6315012ac0af1c316a5999fc19c7148ab9d4c1e0b7838"
+    },
+    {
+      "exportCount": 2006,
+      "fileSize": "10777468",
+      "path": "game/bin/linuxsteamrt64/libscenesystem.so",
+      "resolvedInterfaces": [
+        "SceneSystem_002",
+        "SceneUtils_001"
+      ],
+      "schemaRegistrationCount": 0,
+      "sha256": "51ab31d37f3c82266b3550af0ad1034f4ecefb2d8541ea4f457729088ca64d84"
+    },
+    {
+      "exportCount": 367,
+      "fileSize": "713948",
+      "path": "game/bin/linuxsteamrt64/libschemasystem.so",
+      "resolvedInterfaces": [],
+      "schemaRegistrationCount": 0,
+      "sha256": "c0b34d2f4eb5671a63ca547b593212fc38aeb1e5d66655b5bc0b7ac99fe034ec"
+    },
+    {
+      "exportCount": 617,
+      "fileSize": "7955316",
+      "path": "game/bin/linuxsteamrt64/libsoundsystem.so",
+      "resolvedInterfaces": [
+        "SoundSystem001"
+      ],
+      "schemaRegistrationCount": 0,
+      "sha256": "dc3228b9087477fc74773268e9cbe6c8ead734cdbc1906cc21703ebd660acb1a"
+    },
+    {
+      "exportCount": 1086,
+      "fileSize": "381976",
+      "path": "game/bin/linuxsteamrt64/libsteam_api.so",
+      "resolvedInterfaces": [],
+      "schemaRegistrationCount": 0,
+      "sha256": "60ce1b9e142fa18d999c025b353c9faabfc45613bf350b03c38755d694649315"
+    },
+    {
+      "exportCount": 861,
+      "fileSize": "4764548",
+      "path": "game/bin/linuxsteamrt64/libsteamaudio.so",
+      "resolvedInterfaces": [],
+      "schemaRegistrationCount": 0,
+      "sha256": "21f26c94de856b599cf5bc450b6dd8eb967bcefe0e9377017defe3ad38a705af"
+    },
+    {
+      "exportCount": 37,
+      "fileSize": "5700658",
+      "path": "game/bin/linuxsteamrt64/libsteamnetworkingsockets.so",
+      "resolvedInterfaces": [],
+      "schemaRegistrationCount": 0,
+      "sha256": "464f59ee1eda3fb677c56498139a8bff3f8bbd7af639cf7b84e9cf167c7b01e3"
+    },
+    {
+      "exportCount": 3351,
+      "fileSize": "6475180",
+      "path": "game/bin/linuxsteamrt64/libtier0.so",
+      "resolvedInterfaces": [],
+      "schemaRegistrationCount": 0,
+      "sha256": "470c1b578bcc37a13b0bc7969b5f261dbf076e31a2bcb5af0249b199599367c7"
+    },
+    {
+      "exportCount": 14925,
+      "fileSize": "30769216",
+      "path": "game/bin/linuxsteamrt64/libv8.so",
+      "resolvedInterfaces": [],
+      "schemaRegistrationCount": 0,
+      "sha256": "e2c892cb363abf6c2aee12d254f2d0329e229701bf33551b378fd8b3d3313ee5"
+    },
+    {
+      "exportCount": 5129,
+      "fileSize": "2926872",
+      "path": "game/bin/linuxsteamrt64/libv8_icui18n.so",
+      "resolvedInterfaces": [],
+      "schemaRegistrationCount": 0,
+      "sha256": "01b0d4d05e4133711524327c3e4e9aea3cde63db2285c68f8f291792aaaf5d8f"
+    },
+    {
+      "exportCount": 2528,
+      "fileSize": "1916656",
+      "path": "game/bin/linuxsteamrt64/libv8_icuuc.so",
+      "resolvedInterfaces": [],
+      "schemaRegistrationCount": 0,
+      "sha256": "fe3b4f779300756916dee441b2f3c2a97686eafcea878e26d11b45e48e0769ff"
+    },
+    {
+      "exportCount": 395,
+      "fileSize": "215240",
+      "path": "game/bin/linuxsteamrt64/libv8_libbase.so",
+      "resolvedInterfaces": [],
+      "schemaRegistrationCount": 0,
+      "sha256": "5da50179405d6269d14f31db6f42f2349cfeb2d3d0753eacd5b0c4c43b226a69"
+    },
+    {
+      "exportCount": 893,
+      "fileSize": "1172208",
+      "path": "game/bin/linuxsteamrt64/libv8_libcpp.so",
+      "resolvedInterfaces": [],
+      "schemaRegistrationCount": 0,
+      "sha256": "435453d24d2dae28ccda3cc5a5b20e9805c7b806bb2723d1053c3268af0b9b0b"
+    },
+    {
+      "exportCount": 169,
+      "fileSize": "113320",
+      "path": "game/bin/linuxsteamrt64/libv8_libplatform.so",
+      "resolvedInterfaces": [],
+      "schemaRegistrationCount": 0,
+      "sha256": "cbb63a4921bb1ad4d1e6956815ae92e22a9a5f48420f501eaab8b6796d8677ab"
+    },
+    {
+      "exportCount": 88,
+      "fileSize": "110600",
+      "path": "game/bin/linuxsteamrt64/libv8_zlib.so",
+      "resolvedInterfaces": [],
+      "schemaRegistrationCount": 0,
+      "sha256": "042539abb051849204b62fdfb54dd241a21b0f0b91cd491ae66c481c41935251"
+    },
+    {
+      "exportCount": 394,
+      "fileSize": "480560",
+      "path": "game/bin/linuxsteamrt64/libv8system.so",
+      "resolvedInterfaces": [],
+      "schemaRegistrationCount": 0,
+      "sha256": "b3a1337c2866bd0e54cd708ff4129face6f8f3ec1d2741d40e028431734766e6"
+    },
+    {
+      "exportCount": 367,
+      "fileSize": "494128",
+      "path": "game/bin/linuxsteamrt64/libvconcomm.so",
+      "resolvedInterfaces": [],
+      "schemaRegistrationCount": 0,
+      "sha256": "7378d5e4e836aa12043fda2246cef94e14783ad1a079e087197e2fabe8f73ded"
+    },
+    {
+      "exportCount": 1369,
+      "fileSize": "7032600",
+      "path": "game/bin/linuxsteamrt64/libvideo.so",
+      "resolvedInterfaces": [],
+      "schemaRegistrationCount": 0,
+      "sha256": "f6bac7e19b5620614abe2c60069e7f85dfe2138b6ef6a6c0101c4e58418ee387"
+    },
+    {
+      "exportCount": 409,
+      "fileSize": "5739752",
+      "path": "game/bin/linuxsteamrt64/libvphysics2.so",
+      "resolvedInterfaces": [
+        "VPhysics2_Interface_001"
+      ],
+      "schemaRegistrationCount": 0,
+      "sha256": "f3dcfd4cf36d709dfcbb299000f837ca12d7015435748af64851caefd57c3e0f"
+    },
+    {
+      "exportCount": 513,
+      "fileSize": "1296400",
+      "path": "game/bin/linuxsteamrt64/libvscript.so",
+      "resolvedInterfaces": [],
+      "schemaRegistrationCount": 0,
+      "sha256": "8ecc75b16c3c08ca7cc7cfd976ba1290985766761528e099cd1fd911600d625d"
+    },
+    {
+      "exportCount": 1971,
+      "fileSize": "4561380",
+      "path": "game/bin/linuxsteamrt64/libworldrenderer.so",
+      "resolvedInterfaces": [
+        "WorldRendererMgr001"
+      ],
+      "schemaRegistrationCount": 4,
+      "sha256": "b43b974864c14c9e124c39dc290a288c935207d8cf022c8c106aa16707772ea2"
+    },
+    {
+      "exportCount": 2084,
+      "fileSize": "73970808",
+      "path": "game/csgo/bin/linuxsteamrt64/libclient.so",
+      "resolvedInterfaces": [
+        "Source2Client002",
+        "Source2ClientConfig001",
+        "Source2ClientPrediction001",
+        "Source2ClientUI001"
+      ],
+      "schemaRegistrationCount": 516,
+      "sha256": "770c992e4fb4164b6a51134337c55e5ae67fc4dc07929cb6703705d771b0d4c0"
+    },
+    {
+      "exportCount": 839,
+      "fileSize": "3176892",
+      "path": "game/csgo/bin/linuxsteamrt64/libhost.so",
+      "resolvedInterfaces": [
+        "GameSystem2HostHook",
+        "Source2Host001"
+      ],
+      "schemaRegistrationCount": 0,
+      "sha256": "155aed8052da0cada263cda3a39b8270ff55b4be879e2c82b2ed925311ff9501"
+    },
+    {
+      "exportCount": 829,
+      "fileSize": "3764196",
+      "path": "game/csgo/bin/linuxsteamrt64/libmatchmaking.so",
+      "resolvedInterfaces": [
+        "MATCHFRAMEWORK_001"
+      ],
+      "schemaRegistrationCount": 0,
+      "sha256": "f07d50e8bea123b22a21128d808b740344f203ba2a479bb6f8507a554656af36"
+    },
+    {
+      "exportCount": 834,
+      "fileSize": "41630328",
+      "path": "game/csgo/bin/linuxsteamrt64/libserver.so",
+      "resolvedInterfaces": [
+        "Source2GameClients001",
+        "Source2GameEntities001",
+        "Source2Server001",
+        "Source2ServerConfig001"
+      ],
+      "schemaRegistrationCount": 766,
+      "sha256": "dd8056de261ea692f7b7b9fff26a0591ee13db3cd126fc851321dfd86ad29942"
+    }
+  ],
+  "platform": "linux-x86_64",
+  "schemaVersion": "0.13.0"
+}

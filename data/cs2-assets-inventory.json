@@ -7,11 +7,11 @@
     ],
     "provenance": "Manifests are hand-extracted from SteamDB patch pages via the bookmarklet in temp/scripts/ (manual DOM read; -- no scraping); new builds are appended to this inventory by the host on a successful extract --commit (forward-capture), which is now the sole writer. Authoritative entries carry build_id+change_number; date-only entries predate extraction. Verified against committed provenance.json where available.",
     "counts": {
-      "builds": 412,
-      "builds_with_binaries": 412,
-      "builds_with_content": 412,
-      "builds_with_change_number": 412,
-      "builds_with_era": 412,
+      "builds": 413,
+      "builds_with_binaries": 413,
+      "builds_with_content": 413,
+      "builds_with_change_number": 413,
+      "builds_with_era": 413,
       "depots": 15
     },
     "era_note": "builds[].era = the id of the eras[] entry this build's schema-system layout belongs to (compile-pin or runtime-variant). eras[] defines each era's hl2sdk pin (or ridden pin), per-platform layout signature(s), and class-count band. Maintained by the host on forward-capture."
@@ -311,6 +311,12 @@
       "name": null,
       "role": "csgo-legacy",
       "history": [
+        {
+          "build_id": 27459479,
+          "change_number": 42320859,
+          "date_utc": "2026-12-17T01:24:29Z",
+          "manifest_id": "6504872534922346065"
+        },
         {
           "build_id": 27215354,
           "change_number": 41946294,
@@ -2541,6 +2547,12 @@
         "windows-x86_64"
       ],
       "history": [
+        {
+          "build_id": 27459479,
+          "change_number": 42320859,
+          "date_utc": "2026-12-17T01:24:29Z",
+          "manifest_id": "4844093199186077444"
+        },
         {
           "build_id": 27215354,
           "change_number": 41946294,
@@ -4778,6 +4790,12 @@
       ],
       "history": [
         {
+          "build_id": 27459479,
+          "change_number": 42320859,
+          "date_utc": "2026-12-17T01:24:29Z",
+          "manifest_id": "6864999742722785386"
+        },
+        {
           "build_id": 27215354,
           "change_number": 41946294,
           "date_utc": "2026-12-07T21:57:34Z",
@@ -7014,6 +7032,12 @@
       ],
       "history": [
         {
+          "build_id": 27459479,
+          "change_number": 42320859,
+          "date_utc": "2026-12-17T01:24:29Z",
+          "manifest_id": "4297417450059845052"
+        },
+        {
           "build_id": 27215354,
           "change_number": 41946294,
           "date_utc": "2026-12-07T21:57:34Z",
@@ -9241,6 +9265,12 @@
       "role": "csgo-legacy",
       "history": [
         {
+          "build_id": 27459479,
+          "change_number": 42320859,
+          "date_utc": "2026-12-17T01:24:29Z",
+          "manifest_id": "1657732160257493864"
+        },
+        {
           "build_id": 27215354,
           "change_number": 41946294,
           "date_utc": "2026-12-07T21:57:34Z",
@@ -11402,6 +11432,12 @@
       "role": "csgo-legacy",
       "history": [
         {
+          "build_id": 27459479,
+          "change_number": 42320859,
+          "date_utc": "2026-12-17T01:24:29Z",
+          "manifest_id": "7936294246658865530"
+        },
+        {
           "build_id": 27215354,
           "change_number": 41946294,
           "date_utc": "2026-12-07T21:57:34Z",
@@ -13557,6 +13593,12 @@
       "role": "csgo-legacy",
       "history": [
         {
+          "build_id": 27459479,
+          "change_number": 42320859,
+          "date_utc": "2026-12-17T01:24:29Z",
+          "manifest_id": "8101792818507197736"
+        },
+        {
           "build_id": 27215354,
           "change_number": 41946294,
           "date_utc": "2026-12-07T21:57:34Z",
@@ -15688,6 +15730,12 @@
       "role": "csgo-legacy",
       "history": [
         {
+          "build_id": 27459479,
+          "change_number": 42320859,
+          "date_utc": "2026-12-17T01:24:29Z",
+          "manifest_id": "5640246144078068311"
+        },
+        {
           "build_id": 27215354,
           "change_number": 41946294,
           "date_utc": "2026-12-07T21:57:34Z",
@@ -17810,6 +17858,12 @@
         "linux-x86_64"
       ],
       "history": [
+        {
+          "build_id": 27459479,
+          "change_number": 42320859,
+          "date_utc": "2026-12-17T01:24:29Z",
+          "manifest_id": "2937179926468589707"
+        },
         {
           "build_id": 27215354,
           "change_number": 41946294,
@@ -20290,6 +20344,12 @@
         "windows-x86_64"
       ],
       "history": [
+        {
+          "build_id": 27459479,
+          "change_number": 42320859,
+          "date_utc": "2026-12-17T01:24:29Z",
+          "manifest_id": "8287649012558413801"
+        },
         {
           "build_id": 27215354,
           "change_number": 41946294,
@@ -22909,6 +22969,12 @@
       ],
       "history": [
         {
+          "build_id": 27459479,
+          "change_number": 42320859,
+          "date_utc": "2026-12-17T01:24:29Z",
+          "manifest_id": "1437290436937770657"
+        },
+        {
           "build_id": 27215354,
           "change_number": 41946294,
           "date_utc": "2026-12-07T21:57:34Z",
@@ -25419,6 +25485,12 @@
       "role": "cs2-other",
       "history": [
         {
+          "build_id": 27459479,
+          "change_number": 42320859,
+          "date_utc": "2026-12-17T01:24:29Z",
+          "manifest_id": "101780484357413732"
+        },
+        {
           "build_id": 27215354,
           "change_number": 41946294,
           "date_utc": "2026-12-07T21:57:34Z",
@@ -25887,6 +25959,12 @@
       "name": "cs2 workshop tools binaries (win64 editor DLLs; free DLC 2279721)",
       "role": "tools",
       "history": [
+        {
+          "build_id": 27459479,
+          "change_number": 42320859,
+          "date_utc": "2026-12-17T01:24:29Z",
+          "manifest_id": "4234594029367528433"
+        },
         {
           "build_id": 27215354,
           "change_number": 41946294,
@@ -28342,6 +28420,20 @@
     }
   ],
   "builds": [
+    {
+      "build_id": 27459479,
+      "predecessor": 27215354,
+      "date_utc": "2026-12-17T01:24:29Z",
+      "change_number": 42320859,
+      "title": "Build 27459479 on 17 December 2026",
+      "era": "cs2-2026-07-09",
+      "content": "2937179926468589707",
+      "binaries": {
+        "linux-x86_64": "1437290436937770657",
+        "windows-x86_64": "8287649012558413801"
+      },
+      "tools": "4234594029367528433"
+    },
     {
       "build_id": 27215354,
       "predecessor": 27045800,
