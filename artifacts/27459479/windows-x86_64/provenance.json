@@ -1,0 +1,924 @@
+{
+  "buildId": "27459479",
+  "cs2Build": {
+    "builtFromCl": "",
+    "schemaRevision": "hl2sdk-cs2/5f891c9026230cce0fc0a3fc4b5fef1c467a1385/v1/3d1200e346019c59",
+    "steamBuildId": "27459479"
+  },
+  "inputs": [
+    {
+      "fileSize": "55136",
+      "mtimeUtc": "",
+      "path": "content/csgo_addons/cs_script_demo/maps/scripts/point_script.d.ts",
+      "sha256": "20a4fcd50eac467a992d9b0f33e1ae53668b1d4001d9457f3428c756eed28835"
+    },
+    {
+      "fileSize": "141",
+      "mtimeUtc": "",
+      "path": "content/csgo_addons/cs_script_demo/maps/scripts/tsconfig.json",
+      "sha256": "c923105c41bc5020828d32e60b9212a3d6c012e65f6aa8786d1ed72b11df718c"
+    },
+    {
+      "fileSize": "177280",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/OpenImageDenoise.dll",
+      "sha256": "77ddb058fd2c5870cee1a16c4aabb4618f592f9602f388e3c18e406ed753559a"
+    },
+    {
+      "fileSize": "50625664",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/OpenImageDenoise_core.dll",
+      "sha256": "8a445b2112e33aa94da9a4dd4dbd5e54a8b697866aabf4ded81b87c5e3826731"
+    },
+    {
+      "fileSize": "513664",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/OpenImageDenoise_device_cpu.dll",
+      "sha256": "7e14c3d7a19736cefe515779668c15ad20f1481d78f198055625289198cee286"
+    },
+    {
+      "fileSize": "2518656",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/OpenImageDenoise_device_cuda.dll",
+      "sha256": "d2ab3613f1c4e2f86ba446a1e8beb13ea9788d05455e41f569a16731618309ff"
+    },
+    {
+      "fileSize": "4033152",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/OpenImageDenoise_device_hip.dll",
+      "sha256": "457b4134be46abbc1a8c355e901fdb207539ccb8deb4e2abe2dec21f8ad4025d"
+    },
+    {
+      "fileSize": "6135424",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/OpenImageDenoise_device_sycl.dll",
+      "sha256": "a2563fc4a3a1f63ba1579df3e8a3710531b62889b15345f3543739aff2084173"
+    },
+    {
+      "fileSize": "131432",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/Qt5Concurrent.dll",
+      "sha256": "d4a01961fff02cc38ab906d3bffaeb49db893edc624f840e06d07985086db29f"
+    },
+    {
+      "fileSize": "6288744",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/Qt5Core.dll",
+      "sha256": "b72018655360463896edbd86b120be6dfa7235ae8a0aaa728165cb496573acb9"
+    },
+    {
+      "fileSize": "7007080",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/Qt5Gui.dll",
+      "sha256": "2ea37f7655223c5cdf1f28616c601ca58bf8b215e371d6f612cfa1aa34517fbf"
+    },
+    {
+      "fileSize": "5624168",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/Qt5Widgets.dll",
+      "sha256": "e619823dad8db291f9da78eb81938da3f74a08d2318d660a8f2f9757b862dd0b"
+    },
+    {
+      "fileSize": "2891928",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/SDL3.dll",
+      "sha256": "e7c0c22aaadc2836242ba001aa488773eceb4609005a7f02464206ca59a86481"
+    },
+    {
+      "fileSize": "181608",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/amd_ags_x64.dll",
+      "sha256": "2449e8339e0f031bc4f954398f5917b8eb5a2d20c32d4688a083d5dd9f637ab8"
+    },
+    {
+      "fileSize": "9328792",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/animationsystem.dll",
+      "sha256": "ddb93ff64abc09dcde5f61d98b0214056a4ceea69b0a7b419c55e65c6e08a220"
+    },
+    {
+      "fileSize": "3726488",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/assetbrowser.dll",
+      "sha256": "2149280d562aad6034dcf951062d33b3b28b20c257c0cb0d7d51c472efd374a1"
+    },
+    {
+      "fileSize": "48620696",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/assetpreview.dll",
+      "sha256": "2eae241f428e5e04e048096192dd697ad423765818cc0ad48878fb02e29cceb7"
+    },
+    {
+      "fileSize": "33821848",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/assetrename.dll",
+      "sha256": "9db9a886c95dfbc5bbdb2f5d1e63e9b0b65e7259b45e1b86bf479199220ccfb9"
+    },
+    {
+      "fileSize": "5703320",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/assetsystem.dll",
+      "sha256": "bdc31b7800494880fc282a952b826d12f7db72a301f012d91e9fbb5852d1f79d"
+    },
+    {
+      "fileSize": "754024",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/ati_compress_wrapper.dll",
+      "sha256": "59b8e6afa8bd163213b63bbc8b7af18e495ddebee801ebda39ef62fd559901c3"
+    },
+    {
+      "fileSize": "1529856",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/bc7e.dll",
+      "sha256": "a340167d3d9e2576b7d0d1ade6d9a290c10b9c747ac7f621e4da3b4dfc1196ee"
+    },
+    {
+      "fileSize": "167576",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/bugreporter_filequeue.dll",
+      "sha256": "a7bc5f96a62a339439f11876b98c896116d59d47690b6c6806ebf09f53407d31"
+    },
+    {
+      "fileSize": "1271960",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/cairo.dll",
+      "sha256": "44d613d7c51049241755fb95707c52c86565e50e7153ed601a6df6c5e5e8e9ae"
+    },
+    {
+      "fileSize": "4346120",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/d3dcompiler_47.dll",
+      "sha256": "4432bbd1a390874f3f0a503d45cc48d346abc3a8c0213c289f4b615bf0ee84f3"
+    },
+    {
+      "fileSize": "21996904",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/embree3.dll",
+      "sha256": "903b3c680ffbf2965d7988f0a42d902c5e198cab15c435ddea79852573be3620"
+    },
+    {
+      "fileSize": "7457944",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/engine2.dll",
+      "sha256": "59de55b55ab138f7a24e0338fda0747626ac74ed43dd9c06ebc5893ae782bac2"
+    },
+    {
+      "fileSize": "3682456",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/exportsystem.dll",
+      "sha256": "a070b6b26e42882562a076026a8696dabc24f53e30e5bb70cf667c32ef903207"
+    },
+    {
+      "fileSize": "2260120",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/filesystem_stdio.dll",
+      "sha256": "00456b69e3394f3b0b833bde6c93daae7bd87b8dd79345f90748fcf15df3f076"
+    },
+    {
+      "fileSize": "5736000",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/gfsdk_aftermath_lib.x64.dll",
+      "sha256": "d3fa76f1928d3914a8a2a0f9e55a8077c1253e8f9d64cba9e1d3760cfd5fa25e"
+    },
+    {
+      "fileSize": "755864",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/helpsystem.dll",
+      "sha256": "89ea47ce47364fbe775ccba59b6c065fdc7bdb9a8cef03bf7f4a621b3496be00"
+    },
+    {
+      "fileSize": "248472",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/imemanager.dll",
+      "sha256": "12049ac9ed1d441fe54e8e9803777669682d9c471b7f670e3276671ebff353c5"
+    },
+    {
+      "fileSize": "302232",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/inputsystem.dll",
+      "sha256": "12eac8374dc8039e10ca95314512a304f8ac40dd1050a98cb25769665b5b3d12"
+    },
+    {
+      "fileSize": "1418240",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/ispc_texcomp.dll",
+      "sha256": "6f4a0c7316c0098ea6eaf93b659b46e39c425212429c84f247fa5ffcd1787b35"
+    },
+    {
+      "fileSize": "6627176",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/libavcodec-58.dll",
+      "sha256": "0984e89dce98008fcdfe82ba398ecbda8356ca9374fe40a784c5d25056558870"
+    },
+    {
+      "fileSize": "1847656",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/libavformat-58.dll",
+      "sha256": "9a7e0abf5a09e983d7f46999b6b413a31f0b70dfb8cca1072ec6b88f790c0d0d"
+    },
+    {
+      "fileSize": "756584",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/libavresample-4.dll",
+      "sha256": "b2a72526916f00748fc8957d8186d1756c8eb2d0628102135d0244bed2773c45"
+    },
+    {
+      "fileSize": "1572712",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/libavutil-56.dll",
+      "sha256": "114622d5f56bc8c27d2dc01059e4ea975069643f5d0f24da585f62854191bb1b"
+    },
+    {
+      "fileSize": "9950568",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/libfbxsdk_2020_3_1.dll",
+      "sha256": "474abba2d946573bbd32f39baf39a295c6fd6cd6a4a58825651a7bd2cd8fed3f"
+    },
+    {
+      "fileSize": "492696",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/libfontconfig-1.dll",
+      "sha256": "b089f1925c0b181c14ad38df92ad23dc29cab200ebeb09b96e1041c6d63dfda0"
+    },
+    {
+      "fileSize": "1069928",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/libfreetype-6.dll",
+      "sha256": "bdfb01f8ecf2f5af6014bd4eb4ea733a24f1de6ec6167bc504b8eb088d6b5822"
+    },
+    {
+      "fileSize": "1548952",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/libglib-2.0-0.dll",
+      "sha256": "9b807e0eb21396d5d39e6424aae238ec1a82c653229eb852bb7ed6beb46500bd"
+    },
+    {
+      "fileSize": "100504",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/libgmodule-2.0-0.dll",
+      "sha256": "82bb37f533a181f1ff9e847fcaa85a210cbad21d6b56c261aaf09884d3571329"
+    },
+    {
+      "fileSize": "334488",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/libgobject-2.0-0.dll",
+      "sha256": "6b7f58d959978cda9e0f36c4fea1b1f80ee848b3f9aaa485891e313943f5eb35"
+    },
+    {
+      "fileSize": "94360",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/libgthread-2.0-0.dll",
+      "sha256": "91a0a9b14a54a377e1372dbba2a5cd92db868ba75c52dc5368dff719e71da6d0"
+    },
+    {
+      "fileSize": "351984",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/libmpg123-0.dll",
+      "sha256": "3bb74e90e63502ff7fc32a86d846db8b9341aa41d21a91d01732e4369d58c088"
+    },
+    {
+      "fileSize": "400744",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/libpango-1.0-0.dll",
+      "sha256": "0c2971d0cf26cb70021d03c7a1fca8555f3c4b68a8b9e5d5e28508c7d53a7448"
+    },
+    {
+      "fileSize": "389992",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/libpangoft2-1.0-0.dll",
+      "sha256": "4d7f3151cbcdffccad1b68c14a463dfeb19f78893bc74b1e104a04eb987082ff"
+    },
+    {
+      "fileSize": "1283432",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/libswscale-5.dll",
+      "sha256": "0ef8ffe68f41957b36a3f0390e8fb13e400b41cc7e0f63c2bb43d18ab8c5419c"
+    },
+    {
+      "fileSize": "382104",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/localize.dll",
+      "sha256": "27a6827c674ebdd077c58f354a6ef54e97fb2be9c3251960a943ba445b8162e6"
+    },
+    {
+      "fileSize": "1560216",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/materialsystem2.dll",
+      "sha256": "52af7bda08a78abe895e918973a25f4b9e96a79717c284947ee1977615363765"
+    },
+    {
+      "fileSize": "1664664",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/meshsystem.dll",
+      "sha256": "69506c5eac631620d83bb88ecdfffb764480e27a7e15ccd3a106eada3fb18810"
+    },
+    {
+      "fileSize": "16949400",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/modeldoc_utils.dll",
+      "sha256": "9edd973048e9151f86421e5d9c3b36386064f9d1de41c9276b34acc580b9d763"
+    },
+    {
+      "fileSize": "1314968",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/navsystem.dll",
+      "sha256": "229add2a842f7b9415152dec1b3da98630cb5d307cef580756cf53369cfdb7b1"
+    },
+    {
+      "fileSize": "2820248",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/networksystem.dll",
+      "sha256": "28adf14bb098a31bc4b1810959bcb712ca9e68dfc3ba365e4c0fe68aff0318a9"
+    },
+    {
+      "fileSize": "147608",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/p4lib.dll",
+      "sha256": "81361b6804ba7376052c3652120725d4f8cd195c9a12eee7b94b97e14850f615"
+    },
+    {
+      "fileSize": "6108824",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/panorama.dll",
+      "sha256": "fc2a62423f1506535747be93eb8bfd7d3606845cd089d3ccb6dc25c3833d40a9"
+    },
+    {
+      "fileSize": "2997912",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/panorama_text_pango.dll",
+      "sha256": "87f0881df547d1b143b1136192414ab3278f3a92b9af3221be08fde548e8add7"
+    },
+    {
+      "fileSize": "2743960",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/panoramauiclient.dll",
+      "sha256": "b0c601b3bbebb17ba3221f4f48298bbf62e36715695012afbf73b0df3e0d394c"
+    },
+    {
+      "fileSize": "6459544",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/particles.dll",
+      "sha256": "f5dfe9d7089d1e83c65e25b6716eecb8ceeb3615c618c3a7e3b7b139d4e33261"
+    },
+    {
+      "fileSize": "53322904",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/phonon.dll",
+      "sha256": "a97c891d49619e6d6dc3cbad8d64db1648db8dc6efcfe1d01378e90c954161ea"
+    },
+    {
+      "fileSize": "567656",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/phonon4.dll",
+      "sha256": "a844ddfea7141d42f7cfeb37d9595b19575de4e3c2d880985cea926840b6b3a9"
+    },
+    {
+      "fileSize": "13950616",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/physicsbuilder.dll",
+      "sha256": "f82a9f7ef7e622a1753aa8452cd079ae8a1387b6b1f25a15736f256fa854c385"
+    },
+    {
+      "fileSize": "831616",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/pi_level_zero.dll",
+      "sha256": "25cd3f916fc41e7c157a09c2aab78a4c4dce63242a01443e6cdadac8ba96df54"
+    },
+    {
+      "fileSize": "95360",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/pi_win_proxy_loader.dll",
+      "sha256": "ba3847b8ed76ffbb17c7de825bad82d612e9b9e74fd95a41ff7626399f9a9ea5"
+    },
+    {
+      "fileSize": "1522840",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/propertyeditor.dll",
+      "sha256": "a3926bbe067313fb5ef41a09410ef1f74a31559ceb51a9e61c0a7ee3121f6394"
+    },
+    {
+      "fileSize": "2032280",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/pulse_system.dll",
+      "sha256": "cff7be0f8bfe57d7189a30b37b2ffa7782eb7813edd63f39590869896a3dd301"
+    },
+    {
+      "fileSize": "112640",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/qt5_plugins/imageformats/qgif.dll",
+      "sha256": "df50647b02abf30cda040460e9be6d903cc7a3d07fd79c229ce136997beafd96"
+    },
+    {
+      "fileSize": "110592",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/qt5_plugins/imageformats/qico.dll",
+      "sha256": "ddafd14ac6215b2ba8af3cbb0a251dffc4d76b7c5d0f419d614991fe9d16a093"
+    },
+    {
+      "fileSize": "550400",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/qt5_plugins/imageformats/qjpeg.dll",
+      "sha256": "4d0201f4dd243bd1fd29417b57901eb03b50bb3bc2603f3a6641d12b4eb3fd81"
+    },
+    {
+      "fileSize": "104448",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/qt5_plugins/imageformats/qtga.dll",
+      "sha256": "fce0a0c801f8be7799c12947d42bc0d975760f85934e9a3bfdf08e9f021ff6ab"
+    },
+    {
+      "fileSize": "523264",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/qt5_plugins/imageformats/qtiff.dll",
+      "sha256": "a13b60ffad79e982148e757e622afe7176b0790a74a5982083c542bb6176bac6"
+    },
+    {
+      "fileSize": "1616384",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/qt5_plugins/platforms/qwindows.dll",
+      "sha256": "e9b4e3c270d7b64eb06871e8d5022d4ea768d93bdd205faab070c6fae695e550"
+    },
+    {
+      "fileSize": "231424",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/qt5_plugins/styles/qwindowsvistastyle.dll",
+      "sha256": "be29d91c9eac2bb826a011357d13593f216a68b55d8914effc480b61ea4348a5"
+    },
+    {
+      "fileSize": "828928",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/qtadvanceddocking-qt5.dll",
+      "sha256": "2cf5fd2ad49534111f18ff23732375f59017199f73c82d21d2bd022d797af9d1"
+    },
+    {
+      "fileSize": "4545688",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/rendersystemdx11.dll",
+      "sha256": "779e22cfb3d88fcf9e60473875d4828fb99cbe8d0f0e4d2fba1f122fe7c3b91b"
+    },
+    {
+      "fileSize": "1774744",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/rendersystemempty.dll",
+      "sha256": "4e3bb0eba4d92fcc6e83b7c124a38a4e052e8b6a66487c2957976e82880b77f0"
+    },
+    {
+      "fileSize": "6249624",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/rendersystemvulkan.dll",
+      "sha256": "425e34cb5ce784e5b50055727a4952207f3126d11efe2d4ce0152a9ef89233aa"
+    },
+    {
+      "fileSize": "56358552",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/resourcecompiler.dll",
+      "sha256": "143d5669c866b083afd573b90fbad38264103e429228b2bd914a24f3294c97aa"
+    },
+    {
+      "fileSize": "532632",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/resourcesystem.dll",
+      "sha256": "015d634fb35b1d4abd114256bf627a5f1866ea7251b26b860568bc4956cae073"
+    },
+    {
+      "fileSize": "1297048",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/scenefilecache.dll",
+      "sha256": "1343f76cabcc8fa7b19c270b76028a64dbd2b56850ece55b01b18db4431e8b9e"
+    },
+    {
+      "fileSize": "7094424",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/scenesystem.dll",
+      "sha256": "d9f3e436ecb88231a292fdd5426cf322318c02458e8c1caa56323e8a2542bc56"
+    },
+    {
+      "fileSize": "445592",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/schemasystem.dll",
+      "sha256": "0dbae4d8936b3fb221e1738ba4b5d925205ba6de076241730ef856a26ae8cc8c"
+    },
+    {
+      "fileSize": "1512088",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/smartprops.dll",
+      "sha256": "91d4c0720fc5dc536db1c588b8ba45f041f3273b6e1016e7b86332aa6d2ce648"
+    },
+    {
+      "fileSize": "5839000",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/soundsystem.dll",
+      "sha256": "175f3179d013658798f9c2b1b8359e136ee4a4999f1cb53b086490ee8b8bd58e"
+    },
+    {
+      "fileSize": "317080",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/steam_api64.dll",
+      "sha256": "2a785780af426dfc5c809087d100db8d4ff41a1e1a2956ad5473689e77e3c863"
+    },
+    {
+      "fileSize": "3545752",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/steamaudio.dll",
+      "sha256": "cc8d5e304ea8f78be26f4dce6c9fb7143e28405a90e0c3638197c8a8ea00737f"
+    },
+    {
+      "fileSize": "4304536",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/steamnetworkingsockets.dll",
+      "sha256": "4e3b672036cf3a158ba9d27fb41281a2c7945b1ac9b3c20a6271f60e3593fe46"
+    },
+    {
+      "fileSize": "887448",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/subtools/convarhelper_subtool.dll",
+      "sha256": "fa867db0cb214098c84b0f57238b4db2c242b46b4e0711a01146659346015635"
+    },
+    {
+      "fileSize": "227992",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/subtools/dashboard_subtool.dll",
+      "sha256": "83c91cbc853d466afeee494f72a81def28afe628a97115927457576e6daf9f35"
+    },
+    {
+      "fileSize": "364184",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/subtools/netgraph_subtool.dll",
+      "sha256": "2a0eb9762e7ad1fadb7ed1fb68838951107ae54c8cba01f46bc1f71fef0c3c93"
+    },
+    {
+      "fileSize": "418968",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/subtools/soundviewer_subtool.dll",
+      "sha256": "b70aecf55d3e7c1590ab624da1f48fc3054315f33d41ad8b07b916fb416cb005"
+    },
+    {
+      "fileSize": "338584",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/subtools/vprof_subtool.dll",
+      "sha256": "ebd0539d1438183cc34562d7c4ddb67a41b4e9b7b459e0c95b811e0ec0d4ffdd"
+    },
+    {
+      "fileSize": "4600960",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/sycl7.dll",
+      "sha256": "1b4a210d4a4eddae5912ab52ad980596517e5f8dae589878c0825507e11fa63b"
+    },
+    {
+      "fileSize": "319616",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/tbb12.dll",
+      "sha256": "bd1a76d99bb3e9fe08643a98b11ed1eebcb2b6b7b6da60d01925a52077e9a00a"
+    },
+    {
+      "fileSize": "47744",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/tbbbind.dll",
+      "sha256": "85aeec2b9d79e4c51a178ae12b7f13a3e374983e9b8828f0d83aa746a33d80f8"
+    },
+    {
+      "fileSize": "47744",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/tbbbind_2_0.dll",
+      "sha256": "6e9e540361518c2e7fce1679c76892961d08f1991fffd402b8f030b570e03056"
+    },
+    {
+      "fileSize": "48768",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/tbbbind_2_5.dll",
+      "sha256": "f98de08d03e7dc9a9d917a7c32e2d53a3c6184fbf4d99bcf4e54bfb6f88f3c5d"
+    },
+    {
+      "fileSize": "5157528",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/tier0.dll",
+      "sha256": "5739de6115cbe50c8d275ef2c83811a0f84339d3f7d0c019e0670a30d66b20d4"
+    },
+    {
+      "fileSize": "13708952",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/toolframework2.dll",
+      "sha256": "95f26f53ede7b7a44ca479ea939f03a4de67e56bb7262f271fae70e065000742"
+    },
+    {
+      "fileSize": "6683800",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/tools/cs2_item_editor.dll",
+      "sha256": "fb3e155d82813a375876431aea9647b812f41f9ae1c99a7e448fd46f79e14095"
+    },
+    {
+      "fileSize": "2348184",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/tools/cs2_workshop_manager.dll",
+      "sha256": "62f0c3258f7ed491c37677fd10b41f0293731f1af481f5b645ce0028aa46a2f4"
+    },
+    {
+      "fileSize": "39615128",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/tools/hammer.dll",
+      "sha256": "087c9d8160256bff4e201c091c8bff21fab746ca7331143b538bf429a7cb3154"
+    },
+    {
+      "fileSize": "4785816",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/tools/met.dll",
+      "sha256": "14d8403040e0a5ec7b9a19d807cbda1d7b10f0b7301a03111c432d74e7e60c71"
+    },
+    {
+      "fileSize": "27280024",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/tools/modeldoc_editor.dll",
+      "sha256": "aa32d6bd94859f468c53000f2d2e33b41dfa293809753cc0d9a383a630966011"
+    },
+    {
+      "fileSize": "9319576",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/tools/pet.dll",
+      "sha256": "6cec7ff3d03ce90d2569a66c187f921804c712620d61719225b4dbb7d8917466"
+    },
+    {
+      "fileSize": "7923352",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/tools/postprocessingeditor.dll",
+      "sha256": "cd078a76fe9d1c77e71059bd7f54f031bc91dd86faaaa7d52bf41b243902bee2"
+    },
+    {
+      "fileSize": "13458072",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/tools/sfm.dll",
+      "sha256": "ce9af95be24647f24b2b03ec180f9bee6f97f342004b4d365fa3a5a34dc02c80"
+    },
+    {
+      "fileSize": "1532568",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/tools/subrecteditor.dll",
+      "sha256": "193487541882de03b5f786447472f5b537b59e4e27e8270bb8c458c7fa528c15"
+    },
+    {
+      "fileSize": "14936728",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/toolscenenodes.dll",
+      "sha256": "a01f8a9d35fe8021c18ac88a6498c617c678c3d3561fd2095dcf4fc02abdc7b9"
+    },
+    {
+      "fileSize": "50473832",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/v8.dll",
+      "sha256": "f85c79b1fe07c75befe22acd91c5d34a39ff83d9284fd9243a72c364a406822d"
+    },
+    {
+      "fileSize": "3937128",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/v8_icui18n.dll",
+      "sha256": "098cbdaa7a7c7266beedd747d7a455d5917b665887934e8bc8e04ac6d5bff488"
+    },
+    {
+      "fileSize": "2849640",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/v8_icuuc.dll",
+      "sha256": "44ce115a5cf9d141ce11c92c6114bc0bcef92eedfb7737b0792d83213bee456f"
+    },
+    {
+      "fileSize": "1637736",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/v8_libbase.dll",
+      "sha256": "3dc9686891b1f563102a1865499984d18e72432b43efd9137579534273054829"
+    },
+    {
+      "fileSize": "1455464",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/v8_libplatform.dll",
+      "sha256": "210ac10fb2ad747b2d59aec2289bf10c3b47644816240842f00761eb2320f9ce"
+    },
+    {
+      "fileSize": "844136",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/v8_zlib.dll",
+      "sha256": "74b51ce1445ea70c52e342d678717d0103f377fe60adc9271cb7232deed15e5a"
+    },
+    {
+      "fileSize": "233624",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/v8system.dll",
+      "sha256": "f610bc846d9fc49042c426b21cfe7df14739ee31c09cfdf0bbba77020e99bcf4"
+    },
+    {
+      "fileSize": "194200",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/valve_avi.dll",
+      "sha256": "f091dced8205a71d38baf10a36f2386deeb0934edfe1941ec92e2de1994183ee"
+    },
+    {
+      "fileSize": "11384472",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/valve_webm.dll",
+      "sha256": "d4108b636f51fd99b24c8d0ec33d8aeadbaf38f858026f62aed6066ef5e882ac"
+    },
+    {
+      "fileSize": "177304",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/valve_wmf.dll",
+      "sha256": "a3dc0a50f69b8637b0cb00eb9df8905e1aa423ff0f10dc46cf84cb24d498e66b"
+    },
+    {
+      "fileSize": "259736",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/vconcomm.dll",
+      "sha256": "60bbdc8f4e8a38c41b4fddb526d1810f9958583ce8744dfa92dc5bf52b70ed01"
+    },
+    {
+      "fileSize": "1327256",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/vfx_dx11.dll",
+      "sha256": "c959252d2fd2c1136deca9a9c3ef6089f34ce5db135a2dd1ee5ea4d6b5a5ec44"
+    },
+    {
+      "fileSize": "4610448",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/video64.dll",
+      "sha256": "bd0b26c5ce10647ab04bdedc8d33d7850e678f1a285748b46290c669e2f187fb"
+    },
+    {
+      "fileSize": "1855640",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/visbuilder.dll",
+      "sha256": "12bd5be2e23cb7952e4d9ecc1859a6f5d31f144ecb4ad8f83c15f8cc17ffafe5"
+    },
+    {
+      "fileSize": "4829848",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/vphysics2.dll",
+      "sha256": "8d999a079acb11d8e2c1ff891bf6c3aa82f286ad66505b25e3641a3397301750"
+    },
+    {
+      "fileSize": "3268248",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/vrad3.dll",
+      "sha256": "be839cb138a57e87f066cf7d5f1827310f37946a3fa1df7e37dd2f7bcd78f965"
+    },
+    {
+      "fileSize": "1352856",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/vscript.dll",
+      "sha256": "9c90042d9525e825802a40e8ddf61a4a2941ab028cfec9b19bcb4a0ab27ec38e"
+    },
+    {
+      "fileSize": "2029720",
+      "mtimeUtc": "",
+      "path": "game/bin/win64/worldrenderer.dll",
+      "sha256": "8282cd5325c6db78e121de0a3c2ab2877d3cc2d2f3eb6168d5b2caedb674754d"
+    },
+    {
+      "fileSize": "418507",
+      "mtimeUtc": "",
+      "path": "game/core/base.fgd",
+      "sha256": "426ef8de29d465f66f6d455cecb64a9f949f87f79699b810c58e6c3587a68748"
+    },
+    {
+      "fileSize": "5366",
+      "mtimeUtc": "",
+      "path": "game/core/lights.fgd",
+      "sha256": "0d3f9576c38bbc3b631f28a783db943c437c407d0130ffedc376917c0c5991fd"
+    },
+    {
+      "fileSize": "31320",
+      "mtimeUtc": "",
+      "path": "game/core/lights2.fgd",
+      "sha256": "b39c2db2434f3b60fc4130ee9d3dc9ce48db793e10b29201e95483d4749a76e6"
+    },
+    {
+      "fileSize": "10737",
+      "mtimeUtc": "",
+      "path": "game/core/lights_base.fgd",
+      "sha256": "7aeed5c46b175a5564babaefe02797a8d92ed9e27ab835c931ec9b38b3990c9e"
+    },
+    {
+      "fileSize": "3630",
+      "mtimeUtc": "",
+      "path": "game/core/markup_volumes.fgd",
+      "sha256": "14c68fd85aa4dc9364ed08e212a8e81c5519811bfc81827751d00f577c4fba62"
+    },
+    {
+      "fileSize": "39175832",
+      "mtimeUtc": "",
+      "path": "game/csgo/bin/win64/client.dll",
+      "sha256": "edbc26e5cc465fd161cd5cd6f83c2ad2e6b549adc82b198431d2df671108c1df"
+    },
+    {
+      "fileSize": "1388184",
+      "mtimeUtc": "",
+      "path": "game/csgo/bin/win64/host.dll",
+      "sha256": "df1d65c90713bdb7cd9d7a0a1a721b19d19b8bc2da9cc1daa29b3be8d202cc4a"
+    },
+    {
+      "fileSize": "1888920",
+      "mtimeUtc": "",
+      "path": "game/csgo/bin/win64/matchmaking.dll",
+      "sha256": "4fba7257dfadca1275c5bbd143ae8078d2ad96d47dd9a49f74465f1b815f93b5"
+    },
+    {
+      "fileSize": "17968792",
+      "mtimeUtc": "",
+      "path": "game/csgo/bin/win64/modtools.dll",
+      "sha256": "2b7b868c150978d1100df9f1a1295b5d2ed0e6bba35d1a4faf8331e22489f50f"
+    },
+    {
+      "fileSize": "34572952",
+      "mtimeUtc": "",
+      "path": "game/csgo/bin/win64/server.dll",
+      "sha256": "c30c577958c46dacb8558a0187494e40ad1e1131b0b77ea561de143e12a98026"
+    },
+    {
+      "fileSize": "90143",
+      "mtimeUtc": "",
+      "path": "game/csgo/csgo.fgd",
+      "sha256": "e7f1eef2ffc094cba972e64f3cf5fb041f80217ef65843a546d6c2fb01ad3f24"
+    },
+    {
+      "fileSize": "434176",
+      "mtimeUtc": "",
+      "path": "game/csgo/import_scripts/bin/filesystem_stdio.dll",
+      "sha256": "60986087fe1ba50ff438c35dccfb72f9b4cdedcc0e7d9ee8c3dd546d95693085"
+    },
+    {
+      "fileSize": "881664",
+      "mtimeUtc": "",
+      "path": "game/csgo/import_scripts/bin/materialsystem.dll",
+      "sha256": "8d4e1aebcf25b780994b5712599f8af38c267c44a9ee7cf5ed7138d370bf6516"
+    },
+    {
+      "fileSize": "85504",
+      "mtimeUtc": "",
+      "path": "game/csgo/import_scripts/bin/shaderapiempty.dll",
+      "sha256": "339e9879e4d6a6b46a715affc9f76860a012ba4028f796bf1b5f3bf9441011d0"
+    },
+    {
+      "fileSize": "260096",
+      "mtimeUtc": "",
+      "path": "game/csgo/import_scripts/bin/stdshader_dbg.dll",
+      "sha256": "53a579b0073a16d484383fb9dc2ae6d3208bceb47e31d122434eca91976a0ef5"
+    },
+    {
+      "fileSize": "982016",
+      "mtimeUtc": "",
+      "path": "game/csgo/import_scripts/bin/stdshader_dx9.dll",
+      "sha256": "be3d1f7c940d98db171679a2fc126384227b88fc98f3b41bd510d2ce6133b0ee"
+    },
+    {
+      "fileSize": "355328",
+      "mtimeUtc": "",
+      "path": "game/csgo/import_scripts/bin/tier0.dll",
+      "sha256": "99185beff5eb8d5103e3e01935301e189e7947e7725aa49d60bf0c7cd2c53a26"
+    },
+    {
+      "fileSize": "1095168",
+      "mtimeUtc": "",
+      "path": "game/csgo/import_scripts/bin/vphysics.dll",
+      "sha256": "0acb45821a371fbff02ece3e14264bab9262f357d9802221a921a354e3eddd1b"
+    },
+    {
+      "fileSize": "246272",
+      "mtimeUtc": "",
+      "path": "game/csgo/import_scripts/bin/vstdlib.dll",
+      "sha256": "59713f30d8faf61324bf631c3aaa52f18d1d4eca77f7d57e03280e277873bdc2"
+    },
+    {
+      "fileSize": "1559",
+      "mtimeUtc": "",
+      "path": "game/csgo/postprocessing.fgd",
+      "sha256": "9803b539a2f06c850eabdb73248d7cf0967de7b1d3a8bd68083ee931e918d61b"
+    }
+  ],
+  "localization": {
+    "sha256": "a84d13dcc62ceaa86806db1db3988feec7b1947ced67e40e6a18e4b716f9f3a7",
+    "sizeBytes": "211570637",
+    "tokenCount": "46559"
+  },
+  "platform": "windows-x86_64",
+  "schemaVersion": "0.13.0",
+  "steam": {
+    "appId": 730,
+    "depots": [
+      {
+        "depotId": 2347770,
+        "manifestId": "2937179926468589707"
+      },
+      {
+        "depotId": 2347771,
+        "manifestId": "8287649012558413801"
+      },
+      {
+        "depotId": 2347779,
+        "manifestId": "4234594029367528433"
+      }
+    ],
+    "manifestCreatedUtc": "2026-12-17T01:24:29Z",
+    "steamBuildId": "27459479"
+  },
+  "tool": {
+    "gitCommit": "056455e9fe3921148e8b38581d7a7e45fd28e2cf",
+    "semver": "0.13.0",
+    "walkerGitSha": "056455e9fe3921148e8b38581d7a7e45fd28e2cf",
+    "walkerSrcFingerprint": "6b4a14b0df40ec5c84b8de3c7c4bc1d1853507dc32784575c5338349d380296b"
+  }
+}
